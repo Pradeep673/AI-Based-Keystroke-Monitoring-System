@@ -8,8 +8,8 @@ from email.message import EmailMessage
 
 
 
-KEYLOGGER_DATA_PATH = "E:\SRM\AI KeyStroke\Code\web\keydata"
-FINAL_DATA_PATH = "E:\\SRM\\AI KeyStroke\\Code\\web\\final-outcome"
+KEYLOGGER_DATA_PATH = "Keylogger-data"
+FINAL_DATA_PATH = "final-outcome"
 EMAIL_CONFIG_FILE = "email_config.txt"
 
 
@@ -23,11 +23,11 @@ def load_email_password():
         return None
 
 
-ORG_EMAIL = "barathgames68@gmail.com"
-ORG_PASSWORD = "fnuy rfyj jbnn duhx" 
+ORG_EMAIL = "yourmail@gmail.com"  #Replace with your Email
+ORG_PASSWORD = "xxxx xxxx xxxx" #Replace with your App Password or use load_email_password() 
 SMTP_SERVER = "smtp.gmail.com"
 SMTP_PORT = 587
-ADMIN_EMAIL = "barath22732273@gmail.com"
+ADMIN_EMAIL = "xxxxxx@gmail.com" #Replace with Admin Email
 
 
 app = Flask(__name__)
