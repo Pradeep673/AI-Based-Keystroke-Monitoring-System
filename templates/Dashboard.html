@@ -1,0 +1,224 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .navbar {
+            background-color: black;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+        .navbar a {
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .user-card {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: left;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            transition: transform 0.3s ease-in-out;
+            margin-bottom: 15px;
+            color: white;
+        }
+        .user-card:hover {
+            transform: scale(1.05);
+        }
+        h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 6px 0;
+        }
+        p span {
+            font-weight: bold;
+            color: #ffcc00;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="#">Home</a>
+        <a href="#">Dashboard</a>
+    </div>
+
+    <div class="video-container">
+        <video autoplay loop muted>
+            <source src="../static/img/0-images/853789-hd_1920_1080_25fps.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="wrapper" id="history-container">
+        <!-- Flagged messages will be dynamically added here -->
+    </div>
+
+    <script>
+        function fetchHistory() {
+            fetch("/get-history")
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById("history-container");
+                container.innerHTML = ""; // Clear old content
+
+                data.forEach(item => {
+                    const card = document.createElement("div");
+                    card.classList.add("user-card");
+                    card.innerHTML = `
+                        <h2>${item.EMPLOYEE}</h2>
+                        <p><span>Employee Name: </span> ${item.EMPLOYEE}</p>
+                        <p><span>Time Stamp: </span> ${item.TIME}</p>
+                        <p><span>Message: </span> ${item.MESSAGE}</p>
+                        <p><span>Type: </span> ${item.SENTIMENT}</p>
+                    `;
+                    container.appendChild(card);
+                });
+            })
+            .catch(error => console.error("Error fetching history:", error));
+        }
+
+        // Fetch history every 5 seconds
+        setInterval(fetchHistory, 5000);
+        fetchHistory();
+    </script>
+
+</body>
+
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>Company Name</h3>
+            <p>AI-Keystroker-Analyzer - Secure, Ethical, and Future-Ready Workplace Surveillance.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><i class="icon ion-social-instagram"></i></a>
+                <a href="#"><i class="icon ion-social-twitter"></i></a>
+                <a href="#"><i class="icon ion-social-facebook"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Company Name. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<style>
+.footer {
+    background-color: #f8f9fa;
+    color: #333;
+    padding: 20px 0;
+    text-align: center;
+}
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+    margin: 10px;
+}
+.footer-section h3 {
+    margin-bottom: 10px;
+}
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-section ul li {
+    margin: 5px 0;
+}
+.footer-section ul a {
+    text-decoration: none;
+    color: #333;
+    transition: 0.3s;
+}
+.footer-section ul a:hover {
+    color: #007bff;
+}
+.social-icons a {
+    font-size: 24px;
+    margin: 0 10px;
+    color: #333;
+    transition: 0.3s;
+}
+.social-icons a:hover {
+    color: #007bff;
+}
+.footer-bottom {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+</style>
+
+</html>
